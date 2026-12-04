@@ -39,7 +39,7 @@ Architecture for ngrok repo
 #### Default value
 
 ```YAML
-ngrok_arch: "{{ 'arm64' if ansible_facts['architecture'] in ['aarch64', 'arm64'] else 'amd64' }}"
+ngrok_arch: "{{ {'x86_64': 'amd64', 'i386': 'i386', 'i686': 'i386', 'aarch64': 'arm64', 'arm64': 'arm64', 'armv5tel': 'arm', 'armv6l': 'arm', 'armv7l': 'armhf'}.get(ansible_facts['architecture'], 'amd64') }}"
 ```
 
 ### ngrok_keyring
